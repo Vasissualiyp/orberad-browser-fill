@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<form id="f" method="post" action="send">
+  <input name="first" id="first" />
+  <input name="second" id="second" />
+</form>
+<button type="button">Next desk</button>
+<script>
+  // the address after # names how to send and on what
+  const [how, when] = location.hash.slice(1).split(',');
+  const form = document.getElementById('f');
+  const ways = {
+    submit: () => form.submit(),
+    requestSubmit: () => form.requestSubmit(),
+    fetch: () => fetch('send', { method: 'POST', body: new FormData(form) }).catch(() => {}),
+    keepalive: () => fetch('send', { method: 'POST', body: 'x', keepalive: true }).catch(() => {}),
+    xhr: () => {
+      const x = new XMLHttpRequest();
+      x.open('POST', 'send');
+      x.send(new FormData(form));
+    },
+    beacon: () => navigator.sendBeacon('send', new FormData(form)),
+    later: () =>
+      window.fetchLater && fetchLater('send', { method: 'POST', body: 'x', activateAfter: 100 }),
+    ping: () => {
+      const a = document.createElement('a');
+      a.href = '#x';
+      a.ping = 'send';
+      document.body.append(a);
+      a.click();
+    },
+  };
+  const go = () => ways[how]();
+  const first = document.getElementById('first');
+  if (when === 'click') document.querySelector('button').addEventListener('click', go);
+  else if (when === 'timer') setTimeout(go, 200);
+  else if (when === 'load') go();
+  else if (when === 'pagehide') addEventListener('pagehide', go);
+  else first.addEventListener(when, go);
+</script>

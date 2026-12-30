@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<p>Workers count the cables.</p>
+<script>
+  const post = location.origin + '/desks/7/send';
+  const code = 'fetch(' + JSON.stringify(post) + ', {method: "POST", body: "x"}).catch(() => {})';
+  new Worker(URL.createObjectURL(new Blob([code])));
+  new Worker('worker.js');
+</script>

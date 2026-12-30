@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<form id="f" method="get" action="send">
+  <input name="first" value="Alice" />
+  <input name="family" value="Example" />
+</form>
+<iframe name="side"></iframe>
+<button type="button">Next desk</button>
+<script>
+  const f = document.getElementById('f');
+  document.querySelector('button').addEventListener('click', () => {
+    f.target = location.hash.slice(1);
+    f.submit();
+  });
+</script>

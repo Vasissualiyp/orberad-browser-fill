@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<button type="button">Show the map</button>
+<a href="submit.html" target="_blank">The locker rules</a>
+<script>
+  const go = () => {
+    const w = window.open('opened.html');
+    window.open('opened.html', '_blank', 'noopener');
+    if (w) w.location = 'opened.html';
+  };
+  document.querySelector('button').addEventListener('click', go);
+  if (location.hash === '#load') go();
+</script>

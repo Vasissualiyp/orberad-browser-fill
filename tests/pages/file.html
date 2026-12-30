@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<form id="f" method="post" action="LISTED" enctype="multipart/form-data">
+  <input type="file" name="plan" />
+</form>
+<script>
+  const f = document.getElementById('f');
+  f.action = location.hash.slice(1) || 'send';
+  f.plan.addEventListener('change', () => {
+    fetch(f.action, { method: 'POST', body: new FormData(f) }).catch(() => {});
+  });
+</script>

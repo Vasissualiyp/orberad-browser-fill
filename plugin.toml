@@ -1,0 +1,33 @@
+manifest = 1
+id = "browser-fill"
+name = "Browser fill"
+version = "0.1.0"
+description = "A visible browser fills in application forms from your own profile. You submit."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+job-applications = ">=0.1,<1"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = [
+  { name = "chromium", reason = "the browser that is filled", optional = true },
+  { name = "Xvfb", reason = "a display of its own for a server without a desktop", optional = true },
+  { name = "x11vnc", reason = "the remote view of that display", optional = true },
+  { name = "websockify", reason = "the remote view in a web browser", optional = true },
+]
+services = []
+
+[uses]
+network = ["the application form you open", "greenhouse.io", "lever.co"]
+files = ["the applicant file named in config.toml"]
+programs = ["chromium", "Xvfb", "x11vnc", "websockify"]
+
+[entry]
+python = "actl_browser_fill:contributor"
+node = "actl_browser_fill.node:contributor"

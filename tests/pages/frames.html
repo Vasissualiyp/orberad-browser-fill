@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<iframe src="submit-frame.html"></iframe>
+<iframe id="inline"></iframe>
+<script>
+  document.getElementById('inline').srcdoc =
+    '<form method="post" action="send"><input name="a" value="1"><button>Send</button></form>' +
+    '<script>fetch("send", {method: "POST", body: "x"}).catch(() => {})<\/script>';
+</script>

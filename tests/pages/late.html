@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<form id="f" method="post" action="send">
+  <input name="first" value="Alice" />
+  <button type="button" id="a">Next desk</button>
+  <button type="button" id="b">Show the locker</button>
+  <button type="button" id="c">Show the printer</button>
+</form>
+<script>
+  window.later = () => {
+    document.getElementById('a').type = 'submit';
+    document.getElementById('b').textContent = 'Print the logs';
+  };
+  const c = document.getElementById('c');
+  c.addEventListener('mouseover', () => (c.type = 'submit'));
+</script>

@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<p>The server has a live count.</p>
+<script>
+  const url = 'ws://' + location.host + '/desks/7/count';
+  const open = (W) => new W(url);
+  open(WebSocket);
+  const frame = document.createElement('iframe');
+  frame.srcdoc = '<script>new WebSocket(' + JSON.stringify(url) + ')<\/script>';
+  document.body.append(frame);
+  const code = 'new WebSocket(' + JSON.stringify(url) + ')';
+  new Worker(URL.createObjectURL(new Blob([code])));
+</script>

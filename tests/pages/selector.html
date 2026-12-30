@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<form id="f" method="post" action="send"><input name="first" value="Alice" /></form>
+<div role="button" id="send" tabindex="0">Onwards</div>
+<script>
+  document
+    .getElementById('send')
+    .addEventListener('click', () => document.getElementById('f').submit());
+</script>

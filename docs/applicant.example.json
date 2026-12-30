@@ -1,0 +1,10 @@
+{
+  "name": { "first": "Alice", "last": "Example", "preferred": "Al" },
+  "email": "alice@example.com",
+  "phone": "+1 202 555 0143",
+  "location": { "city": "Sampleton", "region": "Example County", "country": "Exampleland" },
+  "links": { "website": "https://alice.example.com" },
+  "work_authorization": { "Exampleland": "yes" },
+  "eeo": "decline",
+  "standard": [{ "match": "notice period", "answer": "Made-up answer: four weeks" }]
+}

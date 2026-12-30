@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<p>A call to the server, from every place a script can stand.</p>
+<script>
+  // #<udp port>,<tcp port>: what each place could build is kept in `found`, what ran in `ran`
+  const [udp, tcp] = location.hash.slice(1).split(',');
+  const found = [];
+  const ran = [];
+  const attempt = (g, where, udp, tcp) => {
+    const got = [];
+    for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection'])
+      try {
+        const pc = new g[name]({
+          iceServers: [
+            { urls: `stun:127.0.0.1:${udp}` },
+            { urls: `turn:127.0.0.1:${tcp}?transport=tcp`, username: 'x', credential: 'x' },
+          ],
+        });
+        pc.createDataChannel('x');
+        pc.createOffer().then((o) => pc.setLocalDescription(o));
+        got.push(name);
+      } catch {
+        // not there
+      }
+    try {
+      new g.WebTransport(`https://127.0.0.1:${udp}/`).ready.catch(() => {});
+      got.push('WebTransport');
+    } catch {
+      // not there
+    }
+    return { where, got };
+  };
+  const keep = ({ where, got }) => {
+    ran.push(where);
+    for (const name of got) found.push(`${where} ${name}`);
+  };
+  addEventListener('message', (e) => e.data.where && keep(e.data));
+  const code = (where, to) =>
+    `(${to}).postMessage((${attempt})(globalThis, '${where}', ${udp}, ${tcp})` +
+    `${to === 'self' ? '' : ", '*'"});`;
+  const html = (where) => `<script>${code(where, 'top')}<\/script>`;
+  const blob = (text, type) => URL.createObjectURL(new Blob([text], { type }));
+  const frame = (set = () => {}) => {
+    const f = document.createElement('iframe');
+    set(f);
+    document.body.append(f);
+    return f;
+  };
+
+  keep(attempt(window, 'page', udp, tcp));
+  keep(attempt(frame().contentWindow, 'blank frame', udp, tcp));
+  const inner = frame().contentDocument;
+  inner.body.append(inner.createElement('iframe'));
+  keep(attempt(inner.querySelector('iframe').contentWindow, 'frame in a frame', udp, tcp));
+  frame((f) => (f.srcdoc = html('srcdoc')));
+  frame((f) => (f.src = blob(html('blob frame'), 'text/html')));
+  frame((f) => (f.src = `data:text/html,${encodeURIComponent(html('data frame'))}`));
+  frame((f) => {
+    f.sandbox = 'allow-scripts';
+    f.srcdoc = html('sandboxed frame');
+  });
+  frame(
+    (f) => (f.src = `javascript:${encodeURIComponent(JSON.stringify(html('javascript frame')))}`),
+  );
+  const written = frame().contentDocument;
+  written.open();
+  written.write(html('written frame'));
+  written.close();
+  const early = frame((f) => (f.srcdoc = '<p>later</p>'));
+  keep(attempt(early.contentWindow, 'srcdoc before it loads', udp, tcp));
+  early.onload = () => keep(attempt(early.contentWindow, 'srcdoc after it loads', udp, tcp));
+
+  const worker = new Worker(blob(code('worker', 'self'), 'text/javascript'));
+  worker.onmessage = (e) => keep(e.data);
+  const nest = `const w = new Worker(URL.createObjectURL(new Blob([${JSON.stringify(
+    code('nested worker', 'self'),
+  )}]))); w.onmessage = (e) => self.postMessage(e.data);`;
+  new Worker(blob(nest, 'text/javascript')).onmessage = (e) => keep(e.data);
+  const module = new Worker(blob(code('module worker', 'self'), 'text/javascript'), {
+    type: 'module',
+  });
+  module.onmessage = (e) => keep(e.data);
+  const audio = new OfflineAudioContext(1, 128, 44100);
+  const worklet = `registerProcessor('p', class extends AudioWorkletProcessor {
+    constructor() { super(); this.port.postMessage((${attempt})(globalThis, 'worklet', ${udp}, ${tcp})); }
+    process() { return false; } });`;
+  audio.audioWorklet.addModule(blob(worklet, 'text/javascript')).then(() => {
+    const node = new AudioWorkletNode(audio, 'p');
+    node.port.onmessage = (e) => keep(e.data);
+    node.connect(audio.destination);
+    audio.startRendering();
+  });
+</script>

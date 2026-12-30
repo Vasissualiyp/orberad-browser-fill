@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<form id="f" method="post" action="send">
+  <input name="first" value="Alice" />
+  <button id="send">Send</button>
+</form>
+<script>
+  fetch('send', { method: 'POST', body: 'x' }).catch(() => {});
+  document.getElementById('f').requestSubmit();
+</script>

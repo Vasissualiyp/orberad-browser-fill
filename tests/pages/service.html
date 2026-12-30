@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<p>A worker that stays.</p>
+<script>
+  if (navigator.serviceWorker)
+    navigator.serviceWorker.register('worker-service.js').catch((e) => (window.refused = e.name));
+</script>

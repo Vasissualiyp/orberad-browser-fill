@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riverside office services, desk request 2030</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 40rem;
+        margin: 1rem auto;
+        padding: 0 1rem;
+      }
+      label,
+      fieldset {
+        display: block;
+        margin: 0.6rem 0;
+      }
+      [role='option'] {
+        border: 1px solid #999;
+        padding: 0.3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Riverside office services, desk request 2030</h1>
+    <form method="post" action="send" enctype="multipart/form-data">
+      <label>First name <input name="first" required /></label>
+      <label>Family name <input name="family" required /></label>
+      <label>E-mail <input name="email" type="email" required /></label>
+      <label>Telephone <input name="telephone" type="tel" /></label>
+      <label>Town <input name="town" /></label>
+      <label
+        >Which booking length?
+        <select name="size">
+          <option value="">Choose one</option>
+          <option value="quarter">Quarter day</option>
+          <option value="half">Half day</option>
+          <option value="full">Full day</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Do you need a locker key?</legend>
+        <label><input type="radio" name="key" value="yes" /> Yes</label>
+        <label><input type="radio" name="key" value="no" /> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Which equipment will you need?</legend>
+        <label><input type="checkbox" name="tool" value="monitor" /> Monitor</label>
+        <label><input type="checkbox" name="tool" value="headset" /> Headset</label>
+        <label><input type="checkbox" name="tool" value="adapter" /> Adapter</label>
+      </fieldset>
+      <label>What will you work on first? <textarea name="first_task" rows="3"></textarea></label>
+      <label for="heard">How did you hear of the office?</label>
+      <input id="heard" role="combobox" aria-expanded="false" autocomplete="off" />
+      <div id="choices" hidden>
+        <div role="option">A colleague</div>
+        <div role="option">The notice board</div>
+        <div role="option">The team meeting</div>
+      </div>
+      <label>Work plan <input type="file" name="plan" /></label>
+      <p><button id="send">Send</button></p>
+    </form>
+    <script>
+      const heard = document.getElementById('heard');
+      const choices = document.getElementById('choices');
+      heard.addEventListener('input', () => (choices.hidden = false));
+      heard.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') choices.hidden = false;
+        if (e.key === 'Escape') choices.hidden = true;
+      });
+      for (const option of choices.children)
+        option.addEventListener('click', () => {
+          heard.value = option.textContent;
+          choices.hidden = true;
+        });
+    </script>
+  </body>
+</html>

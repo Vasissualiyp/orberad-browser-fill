@@ -1,0 +1,528 @@
+{
+  "about": "Cases of the submit and sensitive-field rules, read by the Python and the page tests.",
+  "submit": [
+    {
+      "name": "input submit reading Book the desk",
+      "el": {
+        "tag": "input",
+        "type": "submit",
+        "text": "Book the desk",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "input submit with no words and no form",
+      "el": {
+        "tag": "input",
+        "type": "submit",
+        "text": "",
+        "in_form": false,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "input image of a paper plane",
+      "el": {
+        "tag": "input",
+        "type": "image",
+        "text": "",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "submit button reading Add a row",
+      "el": {
+        "tag": "button",
+        "type": "submit",
+        "text": "Add a row",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "an untyped button of the form",
+      "el": {
+        "tag": "button",
+        "type": "",
+        "text": "Show the floor map",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "an untyped button on its own",
+      "el": {
+        "tag": "button",
+        "type": "",
+        "text": "Show the floor map",
+        "in_form": false,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "an untyped button that names its form",
+      "el": {
+        "tag": "button",
+        "type": "",
+        "text": "Print the logs",
+        "in_form": false,
+        "selector_hit": false,
+        "form_attr": true
+      },
+      "submit": true
+    },
+    {
+      "name": "reset button inside a form",
+      "el": {
+        "tag": "button",
+        "type": "reset",
+        "text": "Clear the logs",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "plain button reading Submit",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Submit",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "plain button reading Submit application",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Submit application",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "plain button reading Send my application",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Send my application",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "plain button reading Send the request",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Send the request",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "plain button reading Send my request",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Send my request",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "plain button reading Finish",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Finish",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "plain button reading Complete",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Complete",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "plain button reading Confirm",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Confirm",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "capitals APPLY",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "APPLY",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "spaces and a period around Send",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "   Send.  ",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "Apply now with a bang",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Apply now!",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "apply for this desk is not the whole phrase",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Apply for this desk",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "send changes is not the whole phrase",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Send changes",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "a picture button that only a screen reader hears as Apply now",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "",
+        "in_form": true,
+        "selector_hit": false,
+        "aria_label": "Apply now"
+      },
+      "submit": true
+    },
+    {
+      "name": "div with role button reading Send",
+      "el": {
+        "tag": "div",
+        "type": "",
+        "text": "Send",
+        "in_form": false,
+        "selector_hit": false,
+        "role": "button"
+      },
+      "submit": true
+    },
+    {
+      "name": "plain div reading Send",
+      "el": {
+        "tag": "div",
+        "type": "",
+        "text": "Send",
+        "in_form": false,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "link reading Apply",
+      "el": {
+        "tag": "a",
+        "type": "",
+        "text": "Apply",
+        "in_form": false,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "link reading Back to the office",
+      "el": {
+        "tag": "a",
+        "type": "",
+        "text": "Back to the office",
+        "in_form": false,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "input of type button reading Finish",
+      "el": {
+        "tag": "input",
+        "type": "button",
+        "text": "Finish",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": true
+    },
+    {
+      "name": "input of type button reading Add a row",
+      "el": {
+        "tag": "input",
+        "type": "button",
+        "text": "Add a row",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "button reading Next desk",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Next desk",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "button reading Attach the work plan",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Attach the work plan",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "button reading Save draft",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Save draft",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "div the site lists as its submit control",
+      "el": {
+        "tag": "div",
+        "type": "",
+        "text": "Book the desk",
+        "in_form": false,
+        "selector_hit": true
+      },
+      "submit": true
+    },
+    {
+      "name": "harmless words but a listed selector",
+      "el": {
+        "tag": "button",
+        "type": "button",
+        "text": "Onwards",
+        "in_form": true,
+        "selector_hit": true
+      },
+      "submit": true
+    },
+    {
+      "name": "text field reading send",
+      "el": {
+        "tag": "input",
+        "type": "text",
+        "text": "Send",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "checkbox labelled Confirm",
+      "el": {
+        "tag": "input",
+        "type": "checkbox",
+        "text": "Confirm",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    },
+    {
+      "name": "select labelled Booking length",
+      "el": {
+        "tag": "select",
+        "type": "",
+        "text": "Booking length",
+        "in_form": true,
+        "selector_hit": false
+      },
+      "submit": false
+    }
+  ],
+  "sensitive": [
+    {
+      "name": "the locker lock as a password box",
+      "el": {
+        "type": "password",
+        "label": "Locker lock"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "marked for the saved password",
+      "el": {
+        "type": "text",
+        "autocomplete": "current-password"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "marked for a code sent once",
+      "el": {
+        "type": "text",
+        "autocomplete": "one-time-code"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "marked for a payment card",
+      "el": {
+        "type": "text",
+        "autocomplete": "cc-number"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "a gate passcode by its name",
+      "el": {
+        "type": "text",
+        "name": "gate_passcode"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "a verification number by its label",
+      "el": {
+        "type": "text",
+        "label": "Verification number"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "a code from a letter",
+      "el": {
+        "type": "text",
+        "label": "Enter the code from the letter"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "label PIN",
+      "el": {
+        "type": "text",
+        "label": "Door PIN"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "id otp",
+      "el": {
+        "type": "text",
+        "id": "otp-field"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "an insurance number by its label",
+      "el": {
+        "type": "text",
+        "label": "Social insurance number"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "label IBAN",
+      "el": {
+        "type": "text",
+        "label": "IBAN for the yearly fee"
+      },
+      "sensitive": true
+    },
+    {
+      "name": "first name",
+      "el": {
+        "type": "text",
+        "label": "First name",
+        "name": "first"
+      },
+      "sensitive": false
+    },
+    {
+      "name": "postal code is a place",
+      "el": {
+        "type": "text",
+        "label": "Postal code",
+        "name": "postcode"
+      },
+      "sensitive": false
+    },
+    {
+      "name": "spinach is not a pin",
+      "el": {
+        "type": "text",
+        "label": "Do you keep a spinning disk?"
+      },
+      "sensitive": false
+    },
+    {
+      "name": "first task note",
+      "el": {
+        "type": "textarea",
+        "label": "What will you work on first?"
+      },
+      "sensitive": false
+    }
+  ]
+}

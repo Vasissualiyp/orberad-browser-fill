@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Riverside office services</title>
+<div id="open"></div>
+<div id="closed"></div>
+<script>
+  for (const mode of ['open', 'closed']) {
+    const root = document.getElementById(mode).attachShadow({ mode });
+    root.innerHTML =
+      '<form method="post" action="send"><input name="a" value="1">' +
+      '<button>Send</button><button type="button">Onwards ' +
+      mode +
+      '</button></form>';
+    window[mode] = root;
+  }
+</script>
