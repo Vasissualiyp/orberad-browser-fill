@@ -1,5 +1,7 @@
 # orberad-browser-fill
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): a visible browser fills in application
 forms from your own profile. An agent types, you check, and **you submit**.
 
