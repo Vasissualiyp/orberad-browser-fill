@@ -7,9 +7,9 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-from agentctl_core.web.http import HttpError, Request, Response
+from orberad.web.http import HttpError, Request, Response
 
-from actl_browser_fill.record import FillError, summary
+from orberad_browser_fill.record import FillError, summary
 
 FLOW = "browser-fill.flow"
 MAX_LIST = 50

@@ -4,10 +4,10 @@ import json
 import re
 from pathlib import Path
 
-from actl_browser_fill import applicant, settings
 from conftest import ROOT
+from orberad_browser_fill import applicant, settings
 
-SRC = ROOT / "src" / "actl_browser_fill"
+SRC = ROOT / "src" / "orberad_browser_fill"
 
 
 def sources(*kinds: str) -> dict[str, str]:
@@ -32,7 +32,7 @@ def test_nothing_can_submit():
 
 
 def test_the_page_clicks_only_what_the_guard_of_the_click_let_through():
-    text = sources(".js")["src/actl_browser_fill/inject/act.js"]
+    text = sources(".js")["src/orberad_browser_fill/inject/act.js"]
     lines = text.splitlines()
     clicks = [i for i, line in enumerate(lines) if re.search(r"\.click\(\)", line)]
     assert clicks

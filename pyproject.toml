@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-browser-fill"
+name = "orberad-browser-fill"
 dynamic = ["version"]
 description = "A visible browser fills in application forms from your own profile. You submit."
 readme = "README.md"
@@ -16,10 +16,10 @@ dependencies = []
 dev = ["pytest>=8", "pytest-timeout>=2.3", "playwright==1.64.0", "ruff==0.17.4"]
 
 [tool.hatch.version]
-path = "src/actl_browser_fill/__init__.py"
+path = "src/orberad_browser_fill/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_browser_fill"]
+packages = ["src/orberad_browser_fill"]
 
 [tool.ruff]
 line-length = 100

@@ -12,7 +12,7 @@ import struct
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
-from actl_browser_fill.settings import HostError, Settings, check_listen
+from orberad_browser_fill.settings import HostError, Settings, check_listen
 
 DISPLAYS = range(90, 121)
 SCREEN = "1440x1000x24"

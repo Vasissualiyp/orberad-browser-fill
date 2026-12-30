@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from actl_browser_fill import cdp
-from actl_browser_fill import driver as drv
 from fakebrowser import FakeConn
+from orberad_browser_fill import cdp
+from orberad_browser_fill import driver as drv
 
 PNG = b"\x89PNG\r\n\x1a\n-made-up"
 
@@ -31,7 +31,7 @@ def test_page_installs_the_helper_once_in_an_isolated_world():
             return None
         if expression.startswith("!!("):
             return {"result": {"value": state["installed"]}}
-        if expression.startswith("window.__actlFill.snapshot"):
+        if expression.startswith("window.__orberadFill.snapshot"):
             return {"result": {"value": {"title": "Lockers"}}}
         state["installed"] = True
         return {"result": {}}
@@ -40,11 +40,11 @@ def test_page_installs_the_helper_once_in_an_isolated_world():
     assert driver.page("snapshot", 200, ["#send"]) == {"title": "Lockers"}
     assert driver.page("snapshot", 200, ["#send"]) == {"title": "Lockers"}
     assert conn.of("Page.createIsolatedWorld") == [
-        ("Page.createIsolatedWorld", {"frameId": "T1", "worldName": "actl-fill"}, "S1")
+        ("Page.createIsolatedWorld", {"frameId": "T1", "worldName": "orberad-fill"}, "S1")
     ]
     sent = expressions(conn)
     assert sum(e.startswith(drv.helper_source()) for e in sent) == 1
-    assert sent[-1] == 'window.__actlFill.snapshot(200,["#send"])'
+    assert sent[-1] == 'window.__orberadFill.snapshot(200,["#send"])'
     assert all(c[1]["contextId"] == 1 and c[2] == "S1" for c in conn.of("Runtime.evaluate"))
 
 
@@ -69,7 +69,7 @@ def test_only_listed_helpers_with_json_arguments():
     text = '1"); document.body.textContent = "gone'
     driver.page("pageText", text)
     last = expressions(conn)[-1]
-    assert json.loads(last.removeprefix("window.__actlFill.pageText(")[:-1]) == text
+    assert json.loads(last.removeprefix("window.__orberadFill.pageText(")[:-1]) == text
     with pytest.raises(drv.DriverError, match="bad argument"):
         driver.page("pageText", object())
 
@@ -158,7 +158,7 @@ def test_a_session_that_is_gone_is_a_closed_tab():
 
 def test_set_files_looks_the_element_up_and_refuses_a_bad_ref():
     def handler(method, params, session):
-        if params.get("expression") == 'window.__actlFill.element("e6")':
+        if params.get("expression") == 'window.__orberadFill.element("e6")':
             return {"result": {"objectId": "obj-7"}}
         return None
 

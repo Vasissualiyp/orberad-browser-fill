@@ -8,9 +8,9 @@ import os
 from collections.abc import Iterable
 from pathlib import Path
 
-from agentctl_core.kernel.store import ensure_dir
+from orberad.kernel.store import ensure_dir
 
-from actl_browser_fill import rules, tools
+from orberad_browser_fill import rules, tools
 
 ALLOWED = tuple(f"mcp__{tools.SERVER}__{name}" for name in tools.NAMES)
 NO_FILES = ("Read", "Grep", "Glob")  # what tools "read" leaves; the fill agent needs none of it

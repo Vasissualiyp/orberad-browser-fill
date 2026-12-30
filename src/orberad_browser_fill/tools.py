@@ -8,14 +8,14 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import McpTool
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.contrib import McpTool
+from orberad.kernel.errors import Refused
 
-from actl_browser_fill import bridge
-from actl_browser_fill.driver import KEYS
-from actl_browser_fill.policy import AGENT_REASONS
+from orberad_browser_fill import bridge
+from orberad_browser_fill.driver import KEYS
+from orberad_browser_fill.policy import AGENT_REASONS
 
-SERVER = "actl"  # the name core gives its MCP server
+SERVER = "orberad"  # the name core gives its MCP server
 NO_FORM = "No form was given to this agent."
 
 

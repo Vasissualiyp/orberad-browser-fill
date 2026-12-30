@@ -44,9 +44,9 @@ class Conn:
     def start(self, on_event: Event, on_lost: Callable[[str], None]) -> None:
         self._on_event, self._on_lost = on_event, on_lost
         self._wake = os.pipe()
-        self._reader = threading.Thread(target=self._read, name="actl-fill-cdp", daemon=True)
+        self._reader = threading.Thread(target=self._read, name="orberad-fill-cdp", daemon=True)
         self._reader.start()
-        threading.Thread(target=self._dispatch, name="actl-fill-events", daemon=True).start()
+        threading.Thread(target=self._dispatch, name="orberad-fill-events", daemon=True).start()
 
     # -- sending ----------------------------------------------------------------------------
     def _send(self, method: str, params: dict | None, session: str | None, box: Any) -> int:

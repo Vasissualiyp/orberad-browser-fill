@@ -2,7 +2,7 @@
    click it allows, so the page cannot change in between. */
 (function () {
   'use strict';
-  const C = window.__actlFillCore;
+  const C = window.__orberadFillCore;
   const d = document;
   const NO = { error: 'no such element' };
   const SECRET = { error: 'secret field' };
@@ -183,24 +183,24 @@
   function fieldValues(max) {
     const lim = parseInt(max, 10) > 0 ? parseInt(max, 10) : 6000;
     const out = {};
-    for (const e of C.qa('[data-actl-ref]')) {
+    for (const e of C.qa('[data-orberad-ref]')) {
       if (!C.fieldish(e) || C.sensitive(e) || ['checkbox', 'radio', 'file'].includes(C.typ(e)))
         continue;
-      out[C.at(e, 'data-actl-ref')] = fieldValue(e).slice(0, lim);
+      out[C.at(e, 'data-orberad-ref')] = fieldValue(e).slice(0, lim);
     }
     return out;
   }
   function unmask() {
-    for (const box of C.qa('[data-actl-mask]')) box.remove();
-    for (const frame of C.qa('[data-actl-hid]')) {
-      frame.style.visibility = C.at(frame, 'data-actl-hid');
-      frame.removeAttribute('data-actl-hid');
+    for (const box of C.qa('[data-orberad-mask]')) box.remove();
+    for (const frame of C.qa('[data-orberad-hid]')) {
+      frame.style.visibility = C.at(frame, 'data-orberad-hid');
+      frame.removeAttribute('data-orberad-hid');
     }
   }
   function cover(e) {
     const r = e.getBoundingClientRect();
     const box = d.createElement('div');
-    box.setAttribute('data-actl-mask', '1');
+    box.setAttribute('data-orberad-mask', '1');
     const top = e.closest && e.closest('dialog[open],:popover-open');
     const x = top ? r.left : r.left + (window.scrollX || 0);
     const y = top ? r.top : r.top + (window.scrollY || 0);
@@ -232,8 +232,8 @@
         own = !err;
       }
       if (own) continue;
-      if (!frame.hasAttribute('data-actl-hid'))
-        frame.setAttribute('data-actl-hid', frame.style.visibility || '');
+      if (!frame.hasAttribute('data-orberad-hid'))
+        frame.setAttribute('data-orberad-hid', frame.style.visibility || '');
       frame.style.visibility = 'hidden';
     }
     return { ok: true, boxes: hidden.length };
@@ -291,6 +291,10 @@
     sensitive: C.sensitive,
   };
   // `element` hands the node itself to the driver, for choosing a file
-  window.__actlFill = { v: 1, sentinel: 'actl-fill-helper-1', element: (ref) => C.byRef(ref) };
-  for (const [name, fn] of Object.entries(exported)) window.__actlFill[name] = safe(fn);
+  window.__orberadFill = {
+    v: 1,
+    sentinel: 'orberad-fill-helper-1',
+    element: (ref) => C.byRef(ref),
+  };
+  for (const [name, fn] of Object.entries(exported)) window.__orberadFill[name] = safe(fn);
 })();

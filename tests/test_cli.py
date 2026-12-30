@@ -1,4 +1,4 @@
-"""`actl browser-fill`: reads the store and the config, and drives no terminal with page text."""
+"""`orberad browser-fill`: reads the store and the config, and drives no terminal with page text."""
 
 import argparse
 import io
@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_browser_fill import cli, settings
-from actl_browser_fill.store import Store
+from orberad_browser_fill import cli, settings
+from orberad_browser_fill.store import Store
 
 
 @pytest.fixture

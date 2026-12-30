@@ -4,9 +4,9 @@ process."""
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_browser_fill import node, tools
+from orberad_browser_fill import node, tools
 
 EXPECTED = [
     "snapshot",

@@ -1,6 +1,6 @@
 """The plugin as core's own check reads it."""
 
-from agentctl_core.testing import plugins
+from orberad.testing import plugins
 
 from conftest import ROOT
 

@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from actl_browser_fill import applicant
+from orberad_browser_fill import applicant
 from sample import APPLICANT, applicant_file
 
 

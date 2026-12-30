@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from actl_job_applications.sources import SOURCES_POINT, Source, SourceError
+from orberad_job_applications.sources import SOURCES_POINT, Source, SourceError
 
 PLAN = b"%PDF-1.4 labels along the top"
 ANSWERS = [

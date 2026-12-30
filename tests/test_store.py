@@ -10,8 +10,8 @@ import threading
 
 import pytest
 
-from actl_browser_fill import pictures, record
-from actl_browser_fill import store as st
+from orberad_browser_fill import pictures, record
+from orberad_browser_fill import store as st
 
 T0 = 1_900_000_000.0
 

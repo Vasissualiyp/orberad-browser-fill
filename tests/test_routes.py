@@ -4,7 +4,7 @@ person's submit does."""
 import json
 
 import pytest
-from agentctl_core.testing.web import HttpSession, InProcessServer
+from orberad.testing.web import HttpSession, InProcessServer
 
 from sample import APPLICANT
 
@@ -30,7 +30,7 @@ def test_status_preview_and_start(served):
     settings = json.loads((served.runtime.api.paths.plugin_state_dir
                            / "browser-fill/agent/.claude/settings.json").read_text())  # fmt: skip
     assert settings["permissions"]["defaultMode"] == "dontAsk"
-    assert "mcp__actl__fleet_send" in settings["permissions"]["deny"]
+    assert "mcp__orberad__fleet_send" in settings["permissions"]["deny"]
 
 
 @pytest.mark.parametrize(

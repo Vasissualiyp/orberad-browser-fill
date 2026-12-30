@@ -29,5 +29,5 @@ files = ["the applicant file named in config.toml"]
 programs = ["chromium", "Xvfb", "x11vnc", "websockify"]
 
 [entry]
-python = "actl_browser_fill:contributor"
-node = "actl_browser_fill.node:contributor"
+python = "orberad_browser_fill:contributor"
+node = "orberad_browser_fill.node:contributor"

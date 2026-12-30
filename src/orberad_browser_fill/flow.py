@@ -10,17 +10,17 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.actions import StartSpec
+from orberad.kernel import redact
+from orberad.kernel.errors import Refused
+from orberad.model.actions import StartSpec
 
-from actl_browser_fill import agentdir, applicant, bridge, policy, rules, settings, sites, tools
-from actl_browser_fill.controller import Controller
-from actl_browser_fill.gates import Memory
-from actl_browser_fill.handoff import ToolRefused
-from actl_browser_fill.record import LIVE, FillError, detail
-from actl_browser_fill.settings import HostError, Settings
-from actl_browser_fill.store import Store
+from orberad_browser_fill import agentdir, applicant, bridge, policy, rules, settings, sites, tools
+from orberad_browser_fill.controller import Controller
+from orberad_browser_fill.gates import Memory
+from orberad_browser_fill.handoff import ToolRefused
+from orberad_browser_fill.record import LIVE, FillError, detail
+from orberad_browser_fill.settings import HostError, Settings
+from orberad_browser_fill.store import Store
 
 UNLOCK_S = 900
 CLIENT_SERVICE = "job-applications.client"

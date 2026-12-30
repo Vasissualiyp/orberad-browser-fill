@@ -2,12 +2,12 @@
    no submit event reaches the page. Only the server takes the lock off. */
 (function () {
   'use strict';
-  if (window.__actlLock) {
-    window.__actlLock.on = true;
+  if (window.__orberadLock) {
+    window.__orberadLock.on = true;
     return;
   }
   const lock = { on: true };
-  window.__actlLock = lock;
+  window.__orberadLock = lock;
   window.addEventListener(
     'submit',
     (event) => {
@@ -15,7 +15,7 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       try {
-        window.__actlBlocked('submit');
+        window.__orberadBlocked('submit');
       } catch (err) {
         console.debug('the lock could not report', err);
       }

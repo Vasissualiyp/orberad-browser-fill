@@ -29,12 +29,12 @@ def checkout(variable: str, name: str) -> Path | None:
     return path if (path / "src").is_dir() else None
 
 
-JOBS = checkout("ACTL_JOB_APPLICATIONS", "actl-job-applications")
-NO_JOBS = "clone actl-job-applications beside this clone, or set ACTL_JOB_APPLICATIONS"
+JOBS = checkout("ORBERAD_JOB_APPLICATIONS", "orberad-job-applications")
+NO_JOBS = "clone orberad-job-applications beside this clone, or set ORBERAD_JOB_APPLICATIONS"
 STAND_INS = ROOT / "tests" / "plugins"
 sys.path[:0] = [str(tree / "src") for tree in (ROOT, JOBS, STAND_INS / "readfake") if tree]
 
-pytest_plugins = ["agentctl_core.testing.isolation", "browsing", "filling", "serving"]
+pytest_plugins = ["orberad.testing.isolation", "browsing", "filling", "serving"]
 
 
 @pytest.fixture(autouse=True)
@@ -45,8 +45,8 @@ def no_display(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture(autouse=True)
 def own_records(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Core keeps the records context of the first ACTL_HOME it saw; each test has its own."""
-    from agentctl_core.agents import records
+    """Core keeps the records context of the first ORBERAD_HOME it saw; each test has its own."""
+    from orberad.agents import records
 
     monkeypatch.setattr(records, "_current", None)
 

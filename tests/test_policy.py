@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from actl_browser_fill import policy, sites
+from orberad_browser_fill import policy, sites
 from sample import FORM, OFFICE_HOST, office
 
 CASES = json.loads((Path(__file__).parent / "submit_cases.json").read_text())
@@ -331,5 +331,5 @@ def test_the_rules_import_nothing_that_reads_or_writes():
         "urllib.parse",
         "collections.abc",
         "dataclasses",
-        "actl_browser_fill.sites",
+        "orberad_browser_fill.sites",
     }

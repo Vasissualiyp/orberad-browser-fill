@@ -12,16 +12,16 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from actl_browser_fill import cdp, policy
-from actl_browser_fill.driver import WORLD, calls_source, lock_source
-from actl_browser_fill.sites import Site, split
+from orberad_browser_fill import cdp, policy
+from orberad_browser_fill.driver import WORLD, calls_source, lock_source
+from orberad_browser_fill.sites import Site, split
 
 HEARTBEAT_S = 1.0
 GUARD_FRESH = 3.0
 READY_S = 10.0
 NEVER_RESUMED = ("shared_worker", "service_worker")
-BINDING = "__actlBlocked"
-log = logging.getLogger("actl.browser-fill")
+BINDING = "__orberadBlocked"
+log = logging.getLogger("orberad.browser-fill")
 
 
 @dataclass
@@ -96,7 +96,9 @@ class Guard:
         session.script = str(made.get("identifier") or "")
 
     def _set_lock(self, sid: str, session: Session, on: bool) -> None:
-        expression = f"window.__actlLock && (window.__actlLock.on = {'true' if on else 'false'})"
+        expression = (
+            f"window.__orberadLock && (window.__orberadLock.on = {'true' if on else 'false'})"
+        )
         for context in list(session.worlds):
             # a context of a document that is gone answers with an error: nothing to lock there
             self.conn.post(

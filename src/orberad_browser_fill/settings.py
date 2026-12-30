@@ -11,8 +11,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from actl_browser_fill import applicant, sites
-from actl_browser_fill.sites import Site
+from orberad_browser_fill import applicant, sites
+from orberad_browser_fill.sites import Site
 
 BROWSER_NAMES = ("chromium", "chromium-browser", "google-chrome-stable", "google-chrome")
 REFUSED_ARGS = (

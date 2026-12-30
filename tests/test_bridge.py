@@ -9,10 +9,10 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_browser_fill import bridge
-from actl_browser_fill.store import Store
+from orberad_browser_fill import bridge
+from orberad_browser_fill.store import Store
 
 REF = "box1/fill1"
 NOW = 1_900_000_000.0
@@ -116,7 +116,7 @@ def test_a_request_reaches_the_server_with_the_peers_process(served):
 def test_the_process_that_connects_is_the_one_that_is_checked(served):
     _, state, seen = served
     code = (
-        "import sys, pathlib; from actl_browser_fill import bridge; "
+        "import sys, pathlib; from orberad_browser_fill import bridge; "
         "bridge.call(pathlib.Path(sys.argv[1]), 'box1/fill1', 'snapshot', {})"
     )
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(sys.path)}

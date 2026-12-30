@@ -1,5 +1,5 @@
-"""`actl browser-fill status | fills | show ID | check`. Reads the store and the config only; core
-refuses all of it inside an agent."""
+"""`orberad browser-fill status | fills | show ID | check`. Reads the store and the config only;
+core refuses all of it inside an agent."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import json
 import re
 from typing import Any, TextIO
 
-from actl_browser_fill import settings
-from actl_browser_fill.record import LIVE, FillError, detail, summary
+from orberad_browser_fill import settings
+from orberad_browser_fill.record import LIVE, FillError, detail, summary
 
 RUNTIME: Any = None  # set by `register`
 _UNPRINTABLE = re.compile(r"[\x00-\x1f\x7f-\x9f]")  # text of a page may not drive the terminal

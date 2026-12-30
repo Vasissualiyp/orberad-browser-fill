@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_browser_fill import notify
+from orberad_browser_fill import notify
 
 
 def fill(reason=None):

@@ -8,8 +8,8 @@ import sys
 
 import pytest
 
-from actl_browser_fill import display, settings
-from actl_browser_fill.settings import HostError
+from orberad_browser_fill import display, settings
+from orberad_browser_fill.settings import HostError
 
 
 def test_own_display_without_a_desktop_or_on_request():

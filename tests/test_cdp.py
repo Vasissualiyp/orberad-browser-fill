@@ -9,7 +9,7 @@ import time
 
 import pytest
 
-from actl_browser_fill import cdp
+from orberad_browser_fill import cdp
 
 
 class Peer:

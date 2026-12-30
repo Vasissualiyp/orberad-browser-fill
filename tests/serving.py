@@ -9,13 +9,13 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from agentctl_core.kernel.errors import NotFound
-from agentctl_core.testing.web import InProcessServer
-from agentctl_core.web.fixture.backend import FixtureBackend
+from orberad.kernel.errors import NotFound
+from orberad.testing.web import InProcessServer
+from orberad.web.fixture.backend import FixtureBackend
 
-from actl_browser_fill import contributor
 from browsing import ARGS
 from formserver import FormServer
+from orberad_browser_fill import contributor
 from sample import APPLICANT, applicant_file
 
 BASE = "/api/x/browser-fill/"
@@ -64,12 +64,12 @@ def web_parts(ours: list, settings: dict) -> dict:
     """Core's own web contributors and the files of the pages, for a server a browser can open."""
     import os
 
-    from agentctl_core import builtin
-    from agentctl_core.kernel.boot import boot
-    from agentctl_core.kernel.config import Config
-    from agentctl_core.kernel.paths import Paths
-    from agentctl_core.web.assets import AssetIndex
-    from agentctl_core.web.sse.hub import Hub
+    from orberad import builtin
+    from orberad.kernel.boot import boot
+    from orberad.kernel.config import Config
+    from orberad.kernel.paths import Paths
+    from orberad.web.assets import AssetIndex
+    from orberad.web.sse.hub import Hub
 
     core = builtin.contributors(
         config=Config(settings), env=os.environ, backend="fixture", plugins=False, surface="web"
@@ -91,8 +91,8 @@ def serve(
     **section: Any,
 ):
     """(Served, close). With `pages` a browser can open the server's own page."""
-    from actl_job_applications import contributor as jobs
-    from actl_readfake import contributor as readfake
+    from orberad_job_applications import contributor as jobs
+    from orberad_readfake import contributor as readfake
 
     from source import Office
 

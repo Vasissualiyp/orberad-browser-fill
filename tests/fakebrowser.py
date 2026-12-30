@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import contextlib
 
-from actl_browser_fill import cdp
+from orberad_browser_fill import cdp
 
 
 class FakeConn:
@@ -38,7 +38,7 @@ class FakeConn:
             return {"identifier": "1"}
         if method == "Runtime.evaluate":
             expression = params.get("expression", "")
-            if expression.startswith("!!(window.__actlFill"):
+            if expression.startswith("!!(window.__orberadFill"):
                 return {"result": {"value": True}}
             if expression == "document.readyState":
                 return {"result": {"value": "complete"}}

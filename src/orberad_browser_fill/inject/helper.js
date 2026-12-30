@@ -51,16 +51,16 @@
     return out;
   }
   function refFor(e) {
-    let r = at(e, 'data-actl-ref');
+    let r = at(e, 'data-orberad-ref');
     if (r && /^e\d+$/.test(r)) return r;
     r = 'e' + nextRef++;
-    e.setAttribute('data-actl-ref', r);
+    e.setAttribute('data-orberad-ref', r);
     return r;
   }
   // exactly one element may carry a ref: a page that copies one gets "no such element"
   function byRef(ref) {
     if (typeof ref !== 'string' || !/^e\d{1,6}$/.test(ref)) return null;
-    const found = qa('[data-actl-ref="' + ref + '"]');
+    const found = qa('[data-orberad-ref="' + ref + '"]');
     return found.length === 1 ? found[0] : null;
   }
   function labelledBy(e) {
@@ -258,11 +258,11 @@
   }
   function dedupe() {
     const seen = new Set();
-    for (const e of qa('[data-actl-ref]')) {
-      const r = at(e, 'data-actl-ref');
+    for (const e of qa('[data-orberad-ref]')) {
+      const r = at(e, 'data-orberad-ref');
       const n = parseInt(r.slice(1), 10);
       if (n >= nextRef) nextRef = n + 1;
-      if (seen.has(r)) e.removeAttribute('data-actl-ref');
+      if (seen.has(r)) e.removeAttribute('data-orberad-ref');
       else seen.add(r);
     }
   }
@@ -308,7 +308,7 @@
       errors: errors(),
     };
   }
-  window.__actlFillCore = {
+  window.__orberadFillCore = {
     qa,
     at,
     clean,

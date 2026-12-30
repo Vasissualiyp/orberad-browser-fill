@@ -7,7 +7,7 @@ from collections.abc import Callable
 from typing import Any
 from urllib.parse import quote
 
-from actl_browser_fill.policy import REASON_TEXT
+from orberad_browser_fill.policy import REASON_TEXT
 
 ATTENTION, FAILED = "browser-fill.attention", "browser-fill.failed"
 NEEDS_YOU = "An application form needs you"

@@ -9,7 +9,7 @@ from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from urllib.parse import SplitResult, parse_qsl, unquote_plus, urlunsplit
 
-from actl_browser_fill.sites import CAPTCHA_HOSTS, LOOPBACK, Site, split
+from orberad_browser_fill.sites import CAPTCHA_HOSTS, LOOPBACK, Site, split
 
 # What the agent may name, and what only the server sets. The words are shown as they are.
 AGENT_REASONS = (

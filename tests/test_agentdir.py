@@ -3,7 +3,7 @@
 import json
 import stat
 
-from actl_browser_fill import agentdir, rules, tools
+from orberad_browser_fill import agentdir, rules, tools
 
 
 def test_the_directory_allows_the_thirteen_tools_and_denies_the_rest(tmp_path):
@@ -12,13 +12,15 @@ def test_the_directory_allows_the_thirteen_tools_and_denies_the_rest(tmp_path):
     agentdir.prepare(folder, fleet)
     found = json.loads((folder / ".claude" / "settings.json").read_text())["permissions"]
     assert found["defaultMode"] == "dontAsk"
-    assert found["allow"] == [f"mcp__actl__{n}" for n in tools.NAMES] and len(found["allow"]) == 13
+    assert (
+        found["allow"] == [f"mcp__orberad__{n}" for n in tools.NAMES] and len(found["allow"]) == 13
+    )
     assert found["deny"] == [
         "Read",
         "Grep",
         "Glob",
-        "mcp__actl__fleet_send",
-        "mcp__actl__fleet_spawn",
+        "mcp__orberad__fleet_send",
+        "mcp__orberad__fleet_spawn",
     ]
     for name in ("CLAUDE.md", "AGENTS.md"):
         assert (folder / name).read_text() == rules.RULES

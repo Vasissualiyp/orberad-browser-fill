@@ -8,8 +8,8 @@ import time
 
 import pytest
 
-from actl_browser_fill.driver import DriverError
 from formserver import FormServer
+from orberad_browser_fill.driver import DriverError
 
 pytestmark = pytest.mark.e2e
 
@@ -63,14 +63,16 @@ def test_a_ref_the_page_moved_onto_the_submit_button(browsing):
     _, d = browsing.open("submit.html")
     more = browsing.ref(d, "More about lockers")
     move = (
-        "for (const e of document.querySelectorAll('[data-actl-ref]')) "
-        "e.removeAttribute('data-actl-ref');"
-        f"document.getElementById('send').setAttribute('data-actl-ref', '{more}')"
+        "for (const e of document.querySelectorAll('[data-orberad-ref]')) "
+        "e.removeAttribute('data-orberad-ref');"
+        f"document.getElementById('send').setAttribute('data-orberad-ref', '{more}')"
     )
     seen = d.page("describe", more, ["#send"])
     script(browsing, d, move)
     assert d.page("click", more, seen, ["#send"]) == {"error": "submit"}
-    script(browsing, d, f"document.getElementById('more').setAttribute('data-actl-ref', '{more}')")
+    script(
+        browsing, d, f"document.getElementById('more').setAttribute('data-orberad-ref', '{more}')"
+    )
     assert d.page("click", more, seen, ["#send"]) == {"error": "no such element"}
     nothing_sent(browsing, "submit.html")
 

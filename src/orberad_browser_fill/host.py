@@ -19,12 +19,12 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from actl_browser_fill import cdp, display
-from actl_browser_fill import settings as config
-from actl_browser_fill.driver import CdpDriver, DriverError
-from actl_browser_fill.guard import GUARD_FRESH, READY_S, Guard, Tab
-from actl_browser_fill.settings import HostError, Settings
-from actl_browser_fill.sites import Site
+from orberad_browser_fill import cdp, display
+from orberad_browser_fill import settings as config
+from orberad_browser_fill.driver import CdpDriver, DriverError
+from orberad_browser_fill.guard import GUARD_FRESH, READY_S, Guard, Tab
+from orberad_browser_fill.settings import HostError, Settings
+from orberad_browser_fill.sites import Site
 
 IDLE_STOP_S = 600
 START_S = 20.0
@@ -241,7 +241,7 @@ class Host:
     def _lost(self, why: str) -> None:
         self.api.log.warning("browser-fill: the browser is ended: %s", why)
         # not on the thread that reported it: `stop` joins that one
-        threading.Thread(target=self.stop, args=("lost",), name="actl-fill-stop").start()
+        threading.Thread(target=self.stop, args=("lost",), name="orberad-fill-stop").start()
 
     def stop(self, why: str) -> None:
         with self._lock:

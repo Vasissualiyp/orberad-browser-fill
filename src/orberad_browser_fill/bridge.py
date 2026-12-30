@@ -18,10 +18,10 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_browser_fill import callers
-from actl_browser_fill.store import Store
+from orberad_browser_fill import callers
+from orberad_browser_fill.store import Store
 
 MAX_REQUEST = 1 << 20
 TIMEOUT_S = 90
@@ -104,10 +104,10 @@ class Bridge:
         self._slots = threading.BoundedSemaphore(PARALLEL)
 
     def start(self) -> None:
-        folder = Path(tempfile.mkdtemp(prefix="actl-bf-"))
+        folder = Path(tempfile.mkdtemp(prefix="orberad-bf-"))
         if len(str(folder / "tools.sock")) > 100:
             folder.rmdir()
-            folder = Path(tempfile.mkdtemp(prefix="actl-bf-", dir="/tmp"))
+            folder = Path(tempfile.mkdtemp(prefix="orberad-bf-", dir="/tmp"))
         self.folder, self.path = folder, folder / "tools.sock"
         server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         server.bind(str(self.path))

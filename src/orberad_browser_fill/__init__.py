@@ -42,18 +42,18 @@ class Runtime:
         self.booted = booted
 
     def settings(self) -> Any:
-        from actl_browser_fill import settings
+        from orberad_browser_fill import settings
 
         # the config files only: what the web overlay holds is never read
         return settings.read(self.booted.config.section("plugins.browser-fill"))
 
     def store(self) -> Any:
-        from actl_browser_fill.store import Store
+        from orberad_browser_fill.store import Store
 
         return Store(self.api.paths.plugin_state_dir / STATE, self.api.clock.now)
 
     def _fleet_tools(self) -> set[str]:
-        from agentctl_core.mcp import tools as core_tools
+        from orberad.mcp import tools as core_tools
 
         found = {tool.name for tool in core_tools.CORE}
         found.update(tool.name for tool in self.booted.points.items("core.mcp_tools"))
@@ -67,10 +67,10 @@ class Runtime:
             return self._flow
 
     def _build(self) -> Any:
-        from agentctl_core.agents import records, send
+        from orberad.agents import records, send
 
-        from actl_browser_fill import flow, notify
-        from actl_browser_fill.host import Host
+        from orberad_browser_fill import flow, notify
+        from orberad_browser_fill.host import Host
 
         store = self.store()
         store.hooks.append(
@@ -101,14 +101,14 @@ class Runtime:
 
     def run(self, stop: threading.Event) -> None:
         """The worker of the web server: the browser's clock, the fills and the tool socket."""
-        from actl_browser_fill import bridge, reconcile
+        from orberad_browser_fill import bridge, reconcile
 
         flow = self.flow
         reconcile.after_start(flow)
         server = bridge.Bridge(self.api.paths.plugin_state_dir / STATE, flow.tool, self.api.log)
         server.start()
         # on its own: a slow answer about an application must not hold the browser's heartbeat
-        beat = threading.Thread(target=self._beat, args=(flow, stop), name="actl-fill-beat")
+        beat = threading.Thread(target=self._beat, args=(flow, stop), name="orberad-fill-beat")
         beat.start()
         collected = None
         try:
@@ -134,8 +134,8 @@ class Runtime:
                 self.api.log.warning("browser-fill: a heartbeat failed", exc_info=True)
 
     def row_fields(self, rows: list[dict]) -> dict[str, dict]:
-        from actl_browser_fill import sites
-        from actl_browser_fill.record import TERMINAL
+        from orberad_browser_fill import sites
+        from orberad_browser_fill.record import TERMINAL
 
         known = self.settings().sites
         live: dict[str, dict] = {}
@@ -153,13 +153,13 @@ class Runtime:
         return out
 
     def doctor(self) -> dict[str, str]:
-        from actl_browser_fill import settings
+        from orberad_browser_fill import settings
 
         found = settings.problems(self.settings())
         return {
             "status": "warn" if found else "ok",
             "detail": " ".join(found) or "ready",
-            "fix": "actl browser-fill check" if found else "",
+            "fix": "orberad browser-fill check" if found else "",
         }
 
 
@@ -168,8 +168,7 @@ class Plugin:
     requires = ("job-applications",)
 
     def register(self, api: Any) -> None:
-        from actl_job_applications.sources import ROW_FIELDS_POINT, RowField
-        from agentctl_core.kernel.contrib import (
+        from orberad.kernel.contrib import (
             AssetBundle,
             CliCommand,
             DoctorCheck,
@@ -180,9 +179,10 @@ class Plugin:
             SettingsSchema,
             Worker,
         )
-        from agentctl_core.kernel.lazy import lazy
+        from orberad.kernel.lazy import lazy
+        from orberad_job_applications.sources import ROW_FIELDS_POINT, RowField
 
-        from actl_browser_fill import cli, notify, settings, tools
+        from orberad_browser_fill import cli, notify, settings, tools
 
         runtime = Runtime(api)
         api.on_ready(runtime.ready)
@@ -201,7 +201,7 @@ class Plugin:
                 audit_text=False,
                 max_body=16384,
             )
-            handler = lazy(f"actl_browser_fill.routes:{target}")
+            handler = lazy(f"orberad_browser_fill.routes:{target}")
             add("core.routes", Route(method, BASE + path, handler, policy))
         add("core.settings", SettingsSchema("browser-fill", "server", settings.SCHEMA))
         add("core.notify_kinds", NotifyKind(notify.ATTENTION, notify.NEEDS_YOU))
@@ -213,7 +213,7 @@ class Plugin:
             CliCommand(
                 name="browser-fill",
                 help="application forms being filled: status, list, check",
-                target="actl_browser_fill.cli:COMMAND",
+                target="orberad_browser_fill.cli:COMMAND",
                 inside_agent="refuse",
             ),
         )

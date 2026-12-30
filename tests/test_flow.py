@@ -6,11 +6,11 @@ import threading
 import time
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-import actl_browser_fill
-from actl_browser_fill import bridge, reconcile
-from actl_browser_fill.handoff import ToolRefused
+import orberad_browser_fill
+from orberad_browser_fill import bridge, reconcile
+from orberad_browser_fill.handoff import ToolRefused
 
 pytestmark = pytest.mark.e2e
 
@@ -122,7 +122,7 @@ def test_a_slow_application_does_not_end_the_browser(served, monkeypatch):
     slow, stop = threading.Event(), threading.Event()
     monkeypatch.setattr(reconcile, "pass_", lambda flow: slow.set() or stop.wait(9))
     worker = threading.Thread(target=served.runtime.run, args=(stop,))
-    monkeypatch.setattr(actl_browser_fill, "PASS_S", 0.1)
+    monkeypatch.setattr(orberad_browser_fill, "PASS_S", 0.1)
     worker.start()
     assert slow.wait(5)
     time.sleep(8)  # more than twice what the heartbeat may be old

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.model.types import Actor
+from orberad.model.types import Actor
 
-from actl_browser_fill import rules
-from actl_browser_fill.flow import APPLIED, Flow
-from actl_browser_fill.record import FillError
+from orberad_browser_fill import rules
+from orberad_browser_fill.flow import APPLIED, Flow
+from orberad_browser_fill.record import FillError
 
 IDLE_S = 120
 GONE_S = 60

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from actl_browser_fill import guard as guard_module
-from actl_browser_fill.driver import DriverError
+from orberad_browser_fill import guard as guard_module
+from orberad_browser_fill.driver import DriverError
 
 pytestmark = pytest.mark.e2e
 

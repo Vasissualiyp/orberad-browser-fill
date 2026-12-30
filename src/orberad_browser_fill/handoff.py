@@ -10,9 +10,9 @@ import time
 from collections.abc import Iterator
 from typing import Any
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
-from actl_browser_fill import policy, values
+from orberad_browser_fill import policy, values
 
 UPLOAD_ROLES = ("resume", "letter", "other")
 UPLOAD_MAX = 25 * 1024 * 1024

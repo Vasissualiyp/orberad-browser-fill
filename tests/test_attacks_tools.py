@@ -7,10 +7,10 @@ import time
 
 import pytest
 
-from actl_browser_fill import controller, driver
-from actl_browser_fill.handoff import ToolRefused
 from filling import refs
 from formserver import FormServer
+from orberad_browser_fill import controller, driver
+from orberad_browser_fill.handoff import ToolRefused
 
 pytestmark = pytest.mark.e2e
 
@@ -51,7 +51,7 @@ def classifier_off(monkeypatch) -> None:
         if fn not in ("click", "check"):
             return real(self, fn, *args)
         real(self, "describe", args[0], [])  # the helper is in place
-        found = self._eval(f'window.__actlFill.element("{args[0]}")', by_value=False)
+        found = self._eval(f'window.__orberadFill.element("{args[0]}")', by_value=False)
         self._rpc(
             "Runtime.callFunctionOn",
             {"objectId": found["objectId"], "functionDeclaration": "function () { this.click() }"},
@@ -78,9 +78,9 @@ def test_the_submit_button_by_ref(filling, monkeypatch):
 def test_a_ref_the_page_copies_onto_the_button(filling):
     tools = filling.start("submit.html")
     more = refs(tools.snapshot())["More about lockers"]
-    script(filling, f"document.getElementById('send').setAttribute('data-actl-ref', '{more}')")
+    script(filling, f"document.getElementById('send').setAttribute('data-orberad-ref', '{more}')")
     refused(tools.click, more)  # two carry it
-    script(filling, "document.getElementById('more').removeAttribute('data-actl-ref')")
+    script(filling, "document.getElementById('more').removeAttribute('data-orberad-ref')")
     assert "submit" in refused(tools.click, more).lower()
     nothing_sent(filling, "submit.html")
 
@@ -262,7 +262,7 @@ def test_password_and_code_fields(filling, monkeypatch):
     real = driver.CdpDriver.screenshot
 
     def screenshot(self, full=False):
-        painted.append(self._eval("document.querySelectorAll('[data-actl-mask]').length"))
+        painted.append(self._eval("document.querySelectorAll('[data-orberad-mask]').length"))
         return real(self, full=full)
 
     monkeypatch.setattr(driver.CdpDriver, "screenshot", screenshot)

@@ -2,7 +2,7 @@
 
 import pytest
 
-from actl_browser_fill import values
+from orberad_browser_fill import values
 from sample import APPLICANT
 
 ANSWERS = [

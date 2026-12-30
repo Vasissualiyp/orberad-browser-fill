@@ -78,7 +78,7 @@ def test_no_place_of_a_page_can_set_up_a_call(browsing, ears):
 
 def test_the_page_would_call_without_the_script(browsing, ears, monkeypatch):
     """The attack is a real one: with nothing taken away the listeners hear it."""
-    from actl_browser_fill import guard
+    from orberad_browser_fill import guard
 
     monkeypatch.setattr(guard, "calls_source", lambda: "0")
     where, heard = ears

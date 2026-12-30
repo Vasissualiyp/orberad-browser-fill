@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from actl_browser_fill import cdp
+from orberad_browser_fill import cdp
 
 KEYS = ("Tab", "Escape", "ArrowDown", "ArrowUp")
 PAGE_FNS = (
@@ -30,14 +30,14 @@ PAGE_FNS = (
     "activeInfo",
     "scrollBy",
 )
-WORLD = "actl-fill"
-SENTINEL = "actl-fill-helper-1"
+WORLD = "orberad-fill"
+SENTINEL = "orberad-fill-helper-1"
 KEY_CODES = {"Tab": 9, "Escape": 27, "ArrowDown": 40, "ArrowUp": 38}
 REF_RE = re.compile(r"e\d{1,6}")
 POLL = 0.05
 MAX_CLIP_H = 8000
 INJECT = Path(__file__).parent / "inject"
-_INSTALLED = f"!!(window.__actlFill && window.__actlFill.sentinel === {json.dumps(SENTINEL)})"
+_INSTALLED = f"!!(window.__orberadFill && window.__orberadFill.sentinel === {json.dumps(SENTINEL)})"
 
 
 def helper_source() -> str:
@@ -119,7 +119,7 @@ class CdpDriver:
             raise DriverError(f"bad argument: {error}") from None
         self._ensure()
         try:
-            return self._eval(f"window.__actlFill.{fn}({arguments})")
+            return self._eval(f"window.__orberadFill.{fn}({arguments})")
         except DriverError:
             self._context = None  # the document may be another one; nothing is tried twice
             raise
@@ -173,7 +173,7 @@ class CdpDriver:
             raise DriverError("bad ref")
         self._ensure()
         # the same lookup as every other action: through shadow roots, one element or none
-        found = self._eval(f'window.__actlFill.element("{ref}")', by_value=False)
+        found = self._eval(f'window.__orberadFill.element("{ref}")', by_value=False)
         if not found.get("objectId"):
             raise DriverError("no such element")
         self._rpc(

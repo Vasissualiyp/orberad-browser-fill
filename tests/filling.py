@@ -7,8 +7,8 @@ import io
 
 import pytest
 
-from actl_browser_fill import controller, gates
-from actl_browser_fill.store import Store
+from orberad_browser_fill import controller, gates
+from orberad_browser_fill.store import Store
 from sample import APPLICANT, applicant_file
 
 AGENT = "box1/fill1"

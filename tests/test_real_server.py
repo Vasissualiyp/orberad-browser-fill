@@ -8,8 +8,8 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins, web
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins, web
 
 from browsing import ARGS
 from conftest import JOBS, NO_JOBS, ROOT
@@ -50,9 +50,9 @@ def serve(
     """(the server, the paired session). `before` is a session of an earlier server of this home:
     a real server gives no new pairing link, and the device is still the person's."""
     env = {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": "realsource:OFFICE",
-        "ACTL_TEST_FORM": form.url + page,
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": "realsource:OFFICE",
+        "ORBERAD_TEST_FORM": form.url + page,
         "PYTHONPATH": str(HERE),
     }
     # a fixture fleet where an agent is started; the real one has only the blocked stubs here
@@ -160,7 +160,7 @@ def test_the_web_writes_none_of_the_settings(home):
         assert "applicant.json" not in json.dumps(values)
         unchanged(session)
     # a hand-written settings.json counts for nothing either
-    path = Paths.from_env({"ACTL_HOME": str(directory)}).state_dir / "settings.json"
+    path = Paths.from_env({"ORBERAD_HOME": str(directory)}).state_dir / "settings.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"rev": 1, "items": {"browser-fill": FILE_ONLY}}))
     server, session = serve(directory, form, fixture=False, before=session)

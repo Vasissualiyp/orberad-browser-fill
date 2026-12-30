@@ -3,9 +3,9 @@ the guard cannot be asked, the pictures of the review and the limits of what is 
 
 import pytest
 
-from actl_browser_fill import controller, driver, gates, handoff
-from actl_browser_fill.handoff import ToolRefused
 from filling import DATA, refs
+from orberad_browser_fill import controller, driver, gates, handoff
+from orberad_browser_fill.handoff import ToolRefused
 from sample import APPLICANT
 
 pytestmark = pytest.mark.e2e
@@ -100,7 +100,7 @@ def test_the_paint_is_taken_off_when_a_picture_fails(filling, monkeypatch):
     monkeypatch.setattr(driver.CdpDriver, "screenshot", broken)
     with pytest.raises(ToolRefused):
         tools.screenshot()
-    assert filling.page._eval("document.querySelectorAll('[data-actl-mask]').length") == 0
+    assert filling.page._eval("document.querySelectorAll('[data-orberad-mask]').length") == 0
 
 
 def test_the_text_kept_for_the_review_is_capped_in_total(filling, monkeypatch):

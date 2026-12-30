@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from actl_browser_fill import display, host
-from actl_browser_fill import keeper as keeper_script
+from orberad_browser_fill import display, host
+from orberad_browser_fill import keeper as keeper_script
 
 SLEEP = [sys.executable, "-c", "import time; time.sleep(60)"]
 # says which of the two debugger descriptors it has, then sleeps

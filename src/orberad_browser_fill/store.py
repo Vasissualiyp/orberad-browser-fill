@@ -15,9 +15,9 @@ from contextlib import AbstractContextManager, contextmanager, nullcontext
 from pathlib import Path
 from typing import Any
 
-from actl_browser_fill.pictures import Pictures
-from actl_browser_fill.policy import FILL_ID_RE
-from actl_browser_fill.record import (
+from orberad_browser_fill.pictures import Pictures
+from orberad_browser_fill.policy import FILL_ID_RE
+from orberad_browser_fill.record import (
     STATES,
     TERMINAL,
     TRANSITIONS,
@@ -35,7 +35,7 @@ from actl_browser_fill.record import (
 )
 
 GC_FILL_AGE, GC_SHOT_AGE = 30 * 86400, 7 * 86400
-log = logging.getLogger("actl.browser-fill")
+log = logging.getLogger("orberad.browser-fill")
 
 
 class Store(Pictures):

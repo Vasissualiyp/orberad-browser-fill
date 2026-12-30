@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-from actl_browser_fill import sites
+from orberad_browser_fill import sites
 
 OFFICE_HOST = "forms.example.org"
 OFFICE = {

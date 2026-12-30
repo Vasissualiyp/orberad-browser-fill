@@ -1,12 +1,12 @@
 """The page itself over a real server and browser: every state of a fill at 1280 and 390 pixels,
-light and dark. Pictures are written only when ACTL_SHOTS names a folder."""
+light and dark. Pictures are written only when ORBERAD_SHOTS names a folder."""
 
 import os
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 
 from filling import refs
 from serving import serve
@@ -16,7 +16,7 @@ expect = pytest.importorskip("playwright.sync_api").expect
 
 SIZES = {"wide": {"viewport": {"width": 1280, "height": 860}}, "phone": browser.PHONE}
 # read before the tests' environment is cleared
-SHOTS = os.environ.get("ACTL_SHOTS")
+SHOTS = os.environ.get("ORBERAD_SHOTS")
 VIEW = {"url": "http://127.0.0.1:6080/vnc.html", "password": "tulip-12"}
 
 

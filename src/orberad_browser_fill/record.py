@@ -14,9 +14,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
-from actl_browser_fill.policy import FILL_ID_RE, REASON_TEXT, REASONS
+from orberad_browser_fill.policy import FILL_ID_RE, REASON_TEXT, REASONS
 
 STATES = ("filling", "needs_you", "needs_review", "submitted", "failed")
 TERMINAL = ("submitted", "failed")
@@ -174,7 +174,7 @@ def _forget_values(fill: dict, folder: Path) -> None:
 def iso(ts: float | None) -> str | None:
     if not ts:
         return None
-    from agentctl_core.kernel.clock import iso as core_iso
+    from orberad.kernel.clock import iso as core_iso
 
     return core_iso(ts)
 

@@ -3,7 +3,7 @@ allows more."""
 
 import pytest
 
-from actl_browser_fill import settings, sites
+from orberad_browser_fill import settings, sites
 from sample import OFFICE, applicant_file
 
 

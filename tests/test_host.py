@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_browser_fill import host, settings
-from actl_browser_fill.settings import HostError
+from orberad_browser_fill import host, settings
+from orberad_browser_fill.settings import HostError
 
 
 def made(tmp_path, **section):

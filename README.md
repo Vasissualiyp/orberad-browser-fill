@@ -1,6 +1,6 @@
-# actl-browser-fill
+# orberad-browser-fill
 
-A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): a visible browser fills in application
+A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): a visible browser fills in application
 forms from your own profile. An agent types, you check, and **you submit**.
 
 ![The review of a filled form: a locked window, one empty required field, a picture of the page and the fields](docs/screenshots/review.png)
@@ -33,54 +33,54 @@ The pictures show a made-up form on a local test server, made-up data and a stan
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
-- The plugin [job-applications](https://github.com/Vasissualiyp/actl-job-applications) (required), with a source whose
+- Orberad 1.13 or newer (below 2).
+- The plugin [job-applications](https://github.com/Vasissualiyp/orberad-job-applications) (required), with a source whose
   applications have a page address (its normal source needs
-  [command-bridge](https://github.com/Vasissualiyp/actl-command-bridge) and a program of yours).
+  [command-bridge](https://github.com/Vasissualiyp/orberad-command-bridge) and a program of yours).
 - Chromium or Google Chrome on the machine of the server.
 - A server without a desktop also needs `Xvfb`. The remote view needs `x11vnc`, `websockify` and noVNC's files.
 - An agent kind that can be started with reading tools only. Today that is Claude Code. Others are refused by core.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the needed plugin, then this one:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-job-applications
-   actl plugin add https://github.com/Vasissualiyp/actl-browser-fill
+   orberad plugin add https://github.com/Vasissualiyp/orberad-job-applications
+   orberad plugin add https://github.com/Vasissualiyp/orberad-browser-fill
    ```
 
 3. Set up job-applications so that it lists your applications
-   ([its README](https://github.com/Vasissualiyp/actl-job-applications#readme)). Then write your applicant file (below), `chmod 600` it, and name it in `~/.config/agentctl-core/config.toml`:
+   ([its README](https://github.com/Vasissualiyp/orberad-job-applications#readme)). Then write your applicant file (below), `chmod 600` it, and name it in `~/.config/orberad/config.toml`:
 
    ```toml
    [plugins.browser-fill]
-   applicant_file = "/home/alice/.config/actl-browser-fill/applicant.json"
+   applicant_file = "/home/alice/.config/orberad-browser-fill/applicant.json"
    ```
 
-4. Run `actl web restart`.
-5. `actl browser-fill check` says what is still missing. Then open an application: the button **Fill in the form** is
+4. Run `orberad web restart`.
+5. `orberad browser-fill check` says what is still missing. Then open an application: the button **Fill in the form** is
    in its detail.
 
-**From a checkout** instead of `actl plugin add`, name the directories in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directories in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-job-applications", "/home/alice/src/actl-browser-fill"]
+paths = ["/home/alice/src/orberad-job-applications", "/home/alice/src/orberad-browser-fill"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update browser-fill
-actl plugin disable browser-fill       # and: actl plugin enable browser-fill
-actl plugin remove browser-fill        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update browser-fill
+orberad plugin disable browser-fill       # and: orberad plugin enable browser-fill
+orberad plugin remove browser-fill        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -157,7 +157,7 @@ What each layer stops and does not catch: [docs/security.md](docs/security.md).
 - A fill that runs 45 minutes is stopped. A fill that waits for you is dropped after 7 days. Ended fills are deleted
   after 30 days, their pictures after 7.
 - A note you send with **Continue** becomes part of the agent's conversation. Never write a password or a code in it.
-- `actl browser-fill status | fills | show ID | check`, each with `--json`. Inside an agent they are refused.
+- `orberad browser-fill status | fills | show ID | check`, each with `--json`. Inside an agent they are refused.
 
 ## Limits / not verified yet
 
@@ -173,18 +173,18 @@ known, and the newest fill. Nothing else is offered.
 
 ## Development
 
-With core installed with its `[dev]` extra in the current environment, and `actl-job-applications` cloned beside this
-repository (or named by `ACTL_JOB_APPLICATIONS`); tests that need it are skipped without it:
+With core installed with its `[dev]` extra in the current environment, and `orberad-job-applications` cloned beside this
+repository (or named by `ORBERAD_JOB_APPLICATIONS`); tests that need it are skipped without it:
 
 ```
 python -m pytest                      # browser tests need Playwright's Chromium and Xvfb
 node --test tests/js/*.test.mjs
 scripts/check lint                    # also: unit, js, e2e, fast
-actl plugin check .
+orberad plugin check .
 ```
 
 The browser tests use headless Chromium with profiles in temporary folders and their own Xvfb, reach nothing but
-loopback, and run no model. `ACTL_SHOTS=<folder> python -m pytest tests/test_section.py` writes pictures of every
+loopback, and run no model. `ORBERAD_SHOTS=<folder> python -m pytest tests/test_section.py` writes pictures of every
 state of the page.
 
 ## Licence

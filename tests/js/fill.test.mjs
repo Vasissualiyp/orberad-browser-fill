@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as F from '../../src/actl_browser_fill/static/logic/fill.js';
+import * as F from '../../src/orberad_browser_fill/static/logic/fill.js';
 
 const NOW = Date.parse('2030-03-15T12:00:00Z');
 const ids = (fill) => F.actionsFor(fill, NOW).map((a) => a.id);
